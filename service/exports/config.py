@@ -15,4 +15,4 @@ QUEUES = [q for q in os.environ.get("EXPORT_QUEUES", "exports-standard").split("
 # How long one export job is allowed to run before the worker gives up on it.
 JOB_TIMEOUT_SECONDS = _int("JOB_TIMEOUT_SECONDS", 45)
 
-PORT = _int("PORT", 8080)
+PORT = _int("PORT", 9000)

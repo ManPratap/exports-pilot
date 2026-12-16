@@ -7,3 +7,4 @@ data:
   DB_POOL_SIZE: "10"
   EXPORT_QUEUES: "exports-standard"
   JOB_TIMEOUT_SECONDS: "45"
+  PORT: "8080"
