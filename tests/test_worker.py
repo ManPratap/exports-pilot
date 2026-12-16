@@ -117,6 +117,7 @@ def test_a_queue_that_errors_doesnt_stop_the_others(monkeypatch):
     monkeypatch.setattr(config, "QUEUES", ["broken", "working"])
     monkeypatch.setattr(worker.time, "sleep", lambda s: None)
     monkeypatch.setattr(worker, "handle", lambda job, client: handled.append(job["id"]))
+    monkeypatch.setattr(worker.cleanup, "run_once", lambda: True)
     with pytest.raises(Stop):
         worker.run(Client())
     assert handled == [1]

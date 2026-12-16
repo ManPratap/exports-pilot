@@ -2,7 +2,7 @@ import logging
 import signal
 import time
 
-from . import config, db, storage
+from . import cleanup, config, db, storage
 from .render import render_report
 
 log = logging.getLogger(__name__)
@@ -51,7 +51,12 @@ def run(queue_client):
     # Long polling only makes sense with one queue: with several, a long wait on
     # an empty one would hold up the others.
     wait = 20 if len(config.QUEUES) == 1 else 1
+    next_cleanup = 0.0
     while not _stopping:
+        if time.monotonic() >= next_cleanup:
+            ok = cleanup.run_once()
+            # once a day, or again in an hour if it failed
+            next_cleanup = time.monotonic() + (24 * 60 * 60 if ok else 60 * 60)
         for queue in config.QUEUES:
             if _stopping:
                 break
