@@ -5,5 +5,5 @@ metadata:
   namespace: exports
 data:
   DB_POOL_SIZE: "10"
-  EXPORT_QUEUES: "exports-standard"
+  EXPORT_QUEUES: "exports-standard,exports-bulk"
   JOB_TIMEOUT_SECONDS: "45"
