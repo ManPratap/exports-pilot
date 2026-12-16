@@ -1,6 +1,6 @@
 # exports
 
-Generates customer exports (HTML reports for now) from the exports database.
+Generates customer exports (HTML reports for now) from the exports database, one file per export.
 
 - `service/exports/api.py`: small HTTP API, health check for the cluster
 - `service/exports/worker.py`: takes export jobs from SQS, renders them and uploads the file to S3
