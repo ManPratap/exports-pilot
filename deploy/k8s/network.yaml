@@ -1,0 +1,46 @@
+# Nothing in this namespace can open outbound connections except DNS...
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-egress
+  namespace: exports
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+---
+# ...only the API and the worker may reach the database subnet...
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db-egress
+  namespace: exports
+spec:
+  podSelector:
+    matchExpressions:
+      - {key: app, operator: In, values: [api, worker]}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - ipBlock: {cidr: 10.20.0.0/16}
+      ports:
+        - {protocol: TCP, port: 5432}
+---
+# ...and only the worker may call AWS (SQS, S3, STS) over HTTPS.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: aws-egress
+  namespace: exports
+spec:
+  podSelector:
+    matchLabels: {app: worker}
+  policyTypes: [Egress]
+  egress:
+    - ports:
+        - {protocol: TCP, port: 443}

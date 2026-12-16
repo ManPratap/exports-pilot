@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exports-api
+  namespace: exports
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: api}
+  template:
+    metadata:
+      labels: {app: api}
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/example/exports:1.8.0
+          command: ["python", "-m", "exports.api"]
+          envFrom:
+            - configMapRef: {name: exports-config}
+          resources:
+            limits: {memory: 256Mi}

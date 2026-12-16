@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: exports-api
+  namespace: exports
+spec:
+  selector: {app: api}
+  ports:
+    - port: 80
+      targetPort: 8080
